@@ -7,15 +7,21 @@
  * @return array Tableau contenant des objets representant les themes.
  */
 function obtenirThemes(){
-	$cnx = new mysqli('db', 'teetim', 'teetim', 'teetim');
-	$resultat = $cnx->query("SELECT id, nom FROM theme");
-	// return $resultat->fetch_all(MYSQLI_ASSOC);
-
-	$themes = [];
-	while($uneLigne = $resultat->fetch_object()){
-		$themes[] = $uneLigne;
+	$dsn = "mysql:host=db;dbname=teetim;charset=utf8mb4";
+	$cnx = new PDO($dsn, "teetim", "teetim", [
+	  PDO:: ATTR_ERRMODE => PDO::ERRMODE_SILENT,
+	  PDO:: ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+	]);
+	$stmt = $cnx->prepare("SELECT * FROM theme");
+	if($stmt === false) {
+		return false;
 	}
-	return $themes;
+	$resultat = $stmt->execute();
+		if($resultat){
+			return $stmt->fetchAll();
+		}
+		return[];
+	
 }
 /**
  * Retourne les themes et les produits de la categorie demandee.

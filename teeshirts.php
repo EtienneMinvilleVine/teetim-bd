@@ -39,10 +39,10 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 					<option value="tous">Tous les produits</option>
 					<!--Gabarit option theme-->
 					<?php foreach ($themes as $unTheme) : ?>
-						<option <?= ($filtre===$unTheme->id) ? ' selected ' : ''; ?>
-							value="<?= $unTheme->id;?>"
+						<option <?= ($filtre===$unTheme['id']) ? ' selected ' : ''; ?>
+							value="<?= $unTheme['id'];?>"
 							>
-							<?=  $unTheme->nom; ?>
+							<?=  $unTheme['nom']; ?>
 						</option>
 					<?php endforeach; ?>
 				</select>
@@ -67,7 +67,8 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 		<?php foreach ($produits as $prd) : ?>
 			<div class="produit">
 				<span class="image">
-					<img src="images/produits/teeshirts/<?= $prd->fichier_image; ?>" alt="<?= $prd->fichier_image;?>">
+					<img src="images/produits/teeshirts/<?= ($prd->fichier_image !== '' ? $prd->fichier_image : 'vert.png')  ?>" alt="<?= $prd->fichier_image;?>">
+					
 				</span>
 				<span class="nom"><?= $prd->nom; ?></span>
 				<span class="prix"><?= $formatteurMontants->formatCurrency($prd->prix, 'CAD'); ?></span>

@@ -1,26 +1,46 @@
 <?php
-    // Librairie des fonctions d'integration su SGBDR
-    function connexion() {
-
+// Configuration de connexion a deplacer dans un endroit secure (pas vu en classe)
+const HOTE = "db";
+const UTIL = "teetim";
+const MDP = "teetim";
+const BD = "teetim";
+// Librairie des fonctions d'integration su SGBDR
+function connexion()
+{
+    $dsn = "mysql:host=" . HOTE . ";dbname=" . BD . ";charset=utf8mb4";
+    $cnx = new PDO($dsn, UTIL, MDP, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_SILENT,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ
+    ]);
+    return $cnx;
+}
+/**
+ * Execute une requete parametree.
+ * @param PDO $cnx Objet de connexion PDO.
+ * @param string $req Chaine de requete SQL.
+ * @param array $params Tableau des valeurs a remplacer dans les parametres (par defaut : tableau vide).
+ * @return PDOStatement un objet contenant le resultat ou false si la requete a echoue.
+ */
+function requete($cnx, $req, $params=[])
+{
+    $stmt = $cnx->prepare($req);
+    if ($stmt === false) {
+        return false;
     }
+    $resultat = $stmt->execute($params);
+    return $resultat ? $stmt : false;
+}
 
-    function requete() {
+function creer() {}
 
+function lire($cnx, $req, $params=[]) {
+    $res = requete($cnx, $req, $params);
+    if($res===false){
+        return[];
     }
-    
-    function creer() {
+    return $res->fetchAll();
+}
 
-    }
+function modifier() {}
 
-    function lire() {
-        
-    }
-
-    function modifier() {
-        
-    }
-    
-    function supprimer() {
-        
-    }
-?>
+function supprimer() {}

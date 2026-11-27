@@ -18,10 +18,9 @@ $tri = $_GET['tri'] ?? 'RAND()';
 $filtre = (isset($_GET['filtre'])) ? $_GET['filtre'] : 'tous';
 
 // b) Passer la valeur de tri a la fonction
-$themes = obtenirThemes();
+$themes = obtenirThemes($cnx);
 // print_r($themes);
-$produits = obtenirProduits(1, $tri, $filtre);
-
+$produits = obtenirProduits($cnx);
 
 
 
@@ -39,10 +38,10 @@ $formatteurMontants = new NumberFormatter($langue, NumberFormatter::CURRENCY);
 					<option value="tous">Tous les produits</option>
 					<!--Gabarit option theme-->
 					<?php foreach ($themes as $unTheme) : ?>
-						<option <?= ($filtre===$unTheme['id']) ? ' selected ' : ''; ?>
-							value="<?= $unTheme['id'];?>"
+						<option <?= ($filtre===$unTheme->id) ? ' selected ' : ''; ?>
+							value="<?= $unTheme->id;?>"
 							>
-							<?=  $unTheme['nom']; ?>
+							<?=  $unTheme->nom; ?>
 						</option>
 					<?php endforeach; ?>
 				</select>

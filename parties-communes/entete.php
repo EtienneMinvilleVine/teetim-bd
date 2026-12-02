@@ -4,6 +4,20 @@ include('lib/sql.lib.php');
 //Obtenir une connexion (qui sera disponible sur toutes les pages du site)
 $cnx = connexion();
 
+// Verifier ou attribuer un panier d'achats a cet utilisateur (qui n'est pas connecte)
+// Inclure la librairie de gestion du panier
+include('lib/panier.lib.php');
+// creer un nouveau chariot et l'attribuer au navigateur Web (cookie)
+$codePanier = uniqid("teetim-panier");
+// sauvegarder le code unique de la BD
+
+$idPanier = validerPanier($cnx, $codePanier);
+echo "ID du panier insere : $idPanier";
+
+// Sauvegarder le code unique dans la jarre de temoins HTTP du browser.
+setCookie("teetim-panier", $codePanier, time()+365*24*3600);
+
+
 // Inclure la librairie d'i18n.
 include('lib/i18n.lib.php');
 

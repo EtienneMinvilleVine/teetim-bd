@@ -20,7 +20,7 @@ $filtre = (isset($_GET['filtre'])) ? $_GET['filtre'] : 'tous';
 // b) Passer la valeur de tri a la fonction
 $themes = obtenirThemes($cnx);
 // print_r($themes);
-$produits = obtenirProduits($cnx);
+$produits = obtenirProduits($cnx, $filtre, $tri);
 
 
 

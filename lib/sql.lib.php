@@ -1,3 +1,5 @@
+
+
 <?php
 // Configuration de connexion a deplacer dans un endroit secure (pas vu en classe)
 const HOTE = "db";
@@ -19,7 +21,8 @@ function connexion()
  * @param PDO $cnx Objet de connexion PDO.
  * @param string $req Chaine de requete SQL.
  * @param array $params Tableau des valeurs a remplacer dans les parametres (par defaut : tableau vide).
- * @return PDOStatement un objet contenant le resultat ou false si la requete a echoue.
+ * @return object[] Tableau d'objets representants chaque enregistrement du jeu d'enregistrements 
+ *                                                                correspond a la requete SELECT.
  */
 function requete($cnx, $req, $params=[])
 {
